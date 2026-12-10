@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integro Desarmadero | Venta de Autopartes Nuevas y Usadas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (industrial/automotriz) e Inter (legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15',
+                            yellowDark: '#EAB308',
+                            yellowCartel: '#D4D936',
+                            black: '#0F0F0F',
+                            dark: '#171717',
+                            gray: '#262626'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-brand-black antialiased selection:bg-brand-yellow selection:text-brand-black">
+
+    <!-- Barra Superior de Información Rápida + Botón Personalizar Logo -->
+    <div class="bg-brand-black text-white border-b border-neutral-800 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5 text-brand-yellow font-medium">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Presidencia Roque Sáenz Peña, Chaco</span>
+                </span>
+                <span class="hidden md:inline text-neutral-600">|</span>
+                <a href="tel:+5493644233067" class="hidden md:flex items-center gap-1.5 hover:text-brand-yellow transition">
+                    <i class="fa-brands fa-whatsapp text-brand-yellow"></i>
+                    <span>364 - 4233067</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 ml-auto">
+                <span class="uppercase tracking-wider text-xs bg-brand-black text-brand-yellow px-2.5 py-0.5 rounded-full">
+                    Autopartes Nuevas y Usadas
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Principal Fija -->
+    <header class="sticky top-0 z-40 bg-brand-black/95 backdrop-blur-md border-b-2 border-brand-yellow shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Contenedor del Logo (SVG por defecto o PNG personalizado) -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div id="navbar-logo-container" class="flex items-center">
+                        <!-- Logo SVG inspirado en el cartel -->
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Engranaje superior -->
+                                <path d="M60 15C43.4315 15 30 28.4315 30 45H90C90 28.4315 76.5685 15 60 15Z" fill="#EF4444" fill-opacity="0.9"/>
+                                <circle cx="60" cy="45" r="22" fill="#0F0F0F"/>
+                                <!-- Silueta de auto estilizada en amarillo -->
+                                <path d="M22 58C35 46 65 42 96 52C75 50 48 53 26 64L22 58Z" fill="#FACC15"/>
+                                <path d="M18 68C42 60 72 62 94 56C78 68 48 72 22 72L18 68Z" fill="#EAB308"/>
+                                <!-- Llave inglesa -->
+                                <path d="M35 76H85L90 82H30L35 76Z" fill="#FACC15"/>
+                            </svg>
+                            <div class="flex flex-col">
+                                <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-white leading-none group-hover:text-brand-yellow transition">
+                                    INTEGRO
+                                </span>
+                                <span class="text-[11px] font-bold tracking-[0.22em] text-brand-yellow uppercase mt-0.5">
+                                    DESARMADERO & AUTOPARTES
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Menú de Navegación Escritorio -->
+                <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm uppercase tracking-wider text-neutral-200">
+                    <a href="#inicio" class="hover:text-brand-yellow transition">Inicio</a>
+                    <a href="#cotizador" class="hover:text-brand-yellow transition">Cotizador Rápido</a>
+                    <a href="#categorias" class="hover:text-brand-yellow transition">Categorías</a>
+                    <a href="#nosotros" class="hover:text-brand-yellow transition">Nuevas y Usadas</a>
+                    <a href="#contacto" class="hover:text-brand-yellow transition">Contacto</a>
+                </nav>
+
+                <!-- Botón WhatsApp Navbar -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="https://wa.me/5493644233067?text=Hola%20Integro%20Desarmadero!%20Quisiera%20consultar%20por%20un%20repuesto." target="_blank" rel="noopener noreferrer"
+                       class="bg-brand-yellow hover:bg-brand-yellowDark text-brand-black font-display font-bold uppercase tracking-wide px-5 py-2.5 rounded-lg transition transform hover:-translate-y-0.5 shadow-lg shadow-brand-yellow/20 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>364 - 4233067</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-brand-yellow p-2 rounded-lg focus:outline-none" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-dark border-t border-neutral-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#inicio" class="block py-2 text-white hover:text-brand-yellow font-medium uppercase tracking-wide">Inicio</a>
+            <a href="#cotizador" class="block py-2 text-white hover:text-brand-yellow font-medium uppercase tracking-wide">Cotizador Rápido</a>
+            <a href="#categorias" class="block py-2 text-white hover:text-brand-yellow font-medium uppercase tracking-wide">Categorías</a>
+            <a href="#nosotros" class="block py-2 text-white hover:text-brand-yellow font-medium uppercase tracking-wide">Nuevas y Usadas</a>
+            <a href="#contacto" class="block py-2 text-white hover:text-brand-yellow font-medium uppercase tracking-wide">Contacto</a>
+            <a href="#nosotros" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-brand-surface hover:text-brand-yellow">Nuevas y Usadas</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-brand-surface hover:text-brand-yellow">Contacto y Redes</a>
+            <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
+                <a href="https://wa.me/5493644233067?text=Hola%20Integro%20Desarmadero,%20necesito%20cotizar%20un%20repuesto." target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 bg-brand-yellow text-brand-black font-extrabold py-3 rounded-xl text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp: 364 - 4233067
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative bg-brand-black text-white overflow-hidden">
+        <!-- Fondo con patrón industrial y degradado -->
+        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#FACC15_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Texto Hero -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-yellow/15 border border-brand-yellow/40 text-brand-yellow px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Desarmadero Habilitado • Repuestos Garantizados</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[1.05]">
+                        INTEGRO <span class="text-brand-yellow">DESARMADERO</span>
+                    </h1>
+
+                    <!-- Franja estilo cartel "NUEVAS USADAS" -->
+                    <div class="inline-block bg-brand-yellow text-brand-black font-display font-bold text-xl sm:text-2xl uppercase tracking-widest px-6 py-2 -skew-x-6 shadow-lg">
+                        <span class="inline-block skew-x-6">VENTAS DE AUTOPARTES NUEVAS Y USADAS</span>
+                    </div>
+
+                    <p class="text-neutral-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Encontrá el repuesto exacto para tu vehículo. Amplio stock en motores, cajas, chapería, tren delantero, ópticas y accesorios originales y alternativos en <strong class="text-white">Presidencia Roque Sáenz Peña, Chaco</strong> y envíos a todo el país.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#cotizador" class="w-full sm:w-auto bg-brand-yellow hover:bg-brand-yellowDark text-brand-black font-display font-bold text-lg uppercase tracking-wide px-8 py-4 rounded-xl transition shadow-lg shadow-brand-yellow/25 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Cotizar Repuesto Ahora</span>
+                        </a>
+                        <a href="https://wa.me/5493644233067?text=Hola%20Integro%20Desarmadero!%20Necesito%20consultar%20stock%20de%20un%20repuesto." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto bg-white hover:bg-neutral-100 text-brand-black font-display font-bold text-lg uppercase tracking-wide px-8 py-4 rounded-xl transition flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-green-600 text-2xl"></i>
+                            <span>WhatsApp Directo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Tarjeta Visual Inspirada en el Cartel -->
+                <div class="lg:col-span-5">
+                <!-- Columna Derecha: Tarjeta Destacada con Logo Grande -->
+                <div class="lg:col-span-5">
+                    <div class="bg-brand-charcoal border-2 border-brand-yellow/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Identidad Oficial</span>
+                            <span class="text-xs bg-brand-yellow/15 text-brand-yellow font-bold px-3 py-1 rounded-full">
+                                Multimarca
+                            </span>
+                        </div>
+
+                        <!-- Vista previa grande del logo -->
+                        <div id="hero-logo-container" class="bg-brand-black rounded-2xl p-6 border border-white/10 flex items-center justify-center min-h-[180px] mb-6">
+                            <!-- Logo SVG o PNG cargado -->
+                        </div>
+                            <h2 class="font-display text-3xl font-bold tracking-wider text-white">INTEGRO</h2>
+                            <p class="text-xs tracking-[0.25em] text-neutral-400 uppercase mt-1">AUTO PARTES • DESARMADERO</p>
+                            <div class="mt-4 pt-4 border-t border-neutral-800">
+                                <span class="font-display text-xl text-white uppercase tracking-wide">VENTAS DE AUTOPARTES</span>
+                            </div>
+                        </div>
+                        <!-- Parte inferior amarilla estilo cartel -->
+                        <div class="bg-brand-yellow text-brand-black p-6 space-y-3">
+                            <div class="bg-brand-black text-brand-yellow font-display font-bold text-center text-2xl py-1.5 rounded-lg tracking-wider uppercase">
+                                NUEVAS • USADAS
+                            </div>
+                            <ul class="space-y-2.5 pt-2 font-semibold text-sm sm:text-base">
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-brand-black text-brand-yellow flex items-center justify-center shrink-0">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </span>
+                                    <span>364 - 4233067</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-brand-black text-brand-yellow flex items-center justify-center shrink-0">
+                                        <i class="fa-brands fa-facebook-f"></i>
+                                    </span>
+                                    <span>INTEGROAUTOPARTES</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-brand-black text-brand-yellow flex items-center justify-center shrink-0">
+                                        <i class="fa-brands fa-instagram"></i>
+                                    </span>
+                                    <span>@INTEGROAUTOPARTES</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-brand-black text-brand-yellow flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <span class="truncate text-xs sm:text-sm">INTEGROAUTOPARTES@GMAIL.COM</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COTIZADOR RÁPIDO INTERACTIVO -->
+    <section id="cotizador" class="py-16 bg-neutral-100 border-b border-neutral-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-xl border-2 border-brand-black overflow-hidden">
+                <div class="bg-brand-black text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-4 border-brand-yellow">
+                    <div>
+                        <span class="text-brand-yellow text-xs font-bold uppercase tracking-widest">Respuesta Inmediata</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase">Buscador y Cotizador de Repuestos</h2>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-xs bg-neutral-800 text-neutral-300 px-3 py-1.5 rounded-lg">
+                        <i class="fa-brands fa-whatsapp text-brand-yellow text-base"></i>
+                        Envío directo al 364-4233067
+                    </span>
+                </div>
+
+                <form id="quote-form" class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Marca -->
+                        <div>
+                            <label for="marca" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Marca del Vehículo *</label>
+                            <select id="marca" required class="w-full rounded-xl border-2 border-neutral-300 focus:border-brand-black focus:ring-0 px-3.5 py-2.5 text-sm font-medium bg-white">
+                                <option value="">Seleccionar marca...</option>
+                                <option value="Volkswagen">Volkswagen</option>
+                                <option value="Ford">Ford</option>
+                                <option value="Chevrolet">Chevrolet</option>
+                                <option value="Fiat">Fiat</option>
+                                <option value="Renault">Renault</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Peugeot">Peugeot</option>
+                                <option value="Citroën">Citroën</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Nissan">Nissan</option>
+                                <option value="Otra Marca">Otra Marca</option>
+                            </select>
+                        </div>
+
+                        <!-- Modelo -->
+                        <div>
+                            <label for="modelo" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Modelo *</label>
+                            <input type="text" id="modelo" required placeholder="Ej: Hilux, Gol Trend, Amarok..."
+                                   class="w-full rounded-xl border-2 border-neutral-300 focus:border-brand-black focus:ring-0 px-3.5 py-2.5 text-sm font-medium">
+                        </div>
+
+                        <!-- Año -->
+                        <div>
+                            <label for="anio" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Año</label>
+                            <input type="number" id="anio" min="1970" max="2027" placeholder="Ej: 2018"
+                                   class="w-full rounded-xl border-2 border-neutral-300 focus:border-brand-black focus:ring-0 px-3.5 py-2.5 text-sm font-medium">
+                        </div>
+
+                        <!-- Condición -->
+                        <div>
+                            <label for="condicion" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Condición Buscada</label>
+                            <select id="condicion" class="w-full rounded-xl border-2 border-neutral-300 focus:border-brand-black focus:ring-0 px-3.5 py-2.5 text-sm font-medium bg-white">
+                                <option value="Nueva o Usada (Cualquiera)">Nueva o Usada</option>
+                                <option value="Usada Original (Desarmadero)">Usada Original</option>
+                                <option value="Nueva">Nueva</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Repuesto -->
+                    <div>
+                        <label for="repuesto" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">¿Qué repuesto o autoparte estás buscando? *</label>
+                        <input type="text" id="repuesto" required placeholder="Ej: Óptica delantera izquierda, puerta trasera, alternador, caja de cambios..."
+                               class="w-full rounded-xl border-2 border-neutral-300 focus:border-brand-black focus:ring-0 px-4 py-3 text-sm font-medium">
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <p class="text-xs text-neutral-500">
+                            <i class="fa-solid fa-circle-info text-brand-black mr-1"></i>
+                            Al enviar, se abrirá WhatsApp con tu consulta lista para que te respondamos disponibilidad y precio.
+                        </p>
+                        <button type="submit" class="w-full sm:w-auto bg-brand-yellow hover:bg-brand-yellowDark text-brand-black font-display font-bold text-lg uppercase tracking-wide px-8 py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Consultar Disponibilidad</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS DE AUTOPARTES -->
+    <section id="categorias" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="bg-brand-yellow text-brand-black font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">Catálogo Completo</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-brand-black mt-3">
+                    Categorías de Autopartes
+                </h2>
+                <p class="text-neutral-600 mt-3 text-base sm:text-lg">
+                    Seleccioná una categoría para consultar directamente por el repuesto que necesitás. Trabajamos piezas originales recuperadas y repuestos nuevos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjeta 1 -->
+                <div onclick="selectCategory('Motores, Tapas y Cajas de Cambio')" class="group bg-neutral-50 hover:bg-brand-black border-2 border-neutral-200 hover:border-brand-yellow rounded-2xl p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow text-brand-black flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-brand-black group-hover:text-white transition">
+                        Motores y Cajas
+                    </h3>
+                    <p class="text-neutral-600 group-hover:text-neutral-300 text-sm mt-2 leading-relaxed">
+                        Motores completos con documentación, tapas de cilindro, cajas manuales y automáticas, diferenciales y semiejes.
+                    </p>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-black group-hover:text-brand-yellow uppercase tracking-wider">
+                        <span>Cotizar esta categoría</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div onclick="selectCategory('Chapería, Puertas y Carrocería')" class="group bg-neutral-50 hover:bg-brand-black border-2 border-neutral-200 hover:border-brand-yellow rounded-2xl p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow text-brand-black flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-brand-black group-hover:text-white transition">
+                        Chapería y Carrocería
+                    </h3>
+                    <p class="text-neutral-600 group-hover:text-neutral-300 text-sm mt-2 leading-relaxed">
+                        Puertas, capots, guardabarros, paragolpes delanteros y traseros, portones, techos y frentes completos.
+                    </p>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-black group-hover:text-brand-yellow uppercase tracking-wider">
+                        <span>Cotizar esta categoría</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div onclick="selectCategory('Tren Delantero, Suspensión y Frenos')" class="group bg-neutral-50 hover:bg-brand-black border-2 border-neutral-200 hover:border-brand-yellow rounded-2xl p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow text-brand-black flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-brand-black group-hover:text-white transition">
+                        Tren Delantero y Suspensión
+                    </h3>
+                    <p class="text-neutral-600 group-hover:text-neutral-300 text-sm mt-2 leading-relaxed">
+                        Amortiguadores, parrillas, cremalleras de dirección, arañas, masas, discos, calipers y sistemas de freno ABS.
+                    </p>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-black group-hover:text-brand-yellow uppercase tracking-wider">
+                        <span>Cotizar esta categoría</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div onclick="selectCategory('Ópticas, Faros y Cristales')" class="group bg-neutral-50 hover:bg-brand-black border-2 border-neutral-200 hover:border-brand-yellow rounded-2xl p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow text-brand-black flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-brand-black group-hover:text-white transition">
+                        Ópticas y Cristales
+                    </h3>
+                    <p class="text-neutral-600 group-hover:text-neutral-300 text-sm mt-2 leading-relaxed">
+                        Ópticas delanteras, faros traseros, rompenieblas, espejos retrovisores eléctricos y manuales, lunetas y vidrios de puerta.
+                    </p>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-black group-hover:text-brand-yellow uppercase tracking-wider">
+                        <span>Cotizar esta categoría</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div onclick="selectCategory('Electricidad, ECU y Encendido')" class="group bg-neutral-50 hover:bg-brand-black border-2 border-neutral-200 hover:border-brand-yellow rounded-2xl p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow text-brand-black flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-car-battery"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase text-brand-black group-hover:text-white transition">
+                        Electricidad y Encendido
+                    </h3>
+                    <p class="text-neutral-600 group-hover:text-neutral-300 text-sm mt-2 leading-relaxed">
+                        Alternadores, motores de arranque, computadoras ECU, fusibleras, electroventiladores, sensores y ramales.
+                    </p>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-black group-hover:text-brand-yellow uppercase tracking-wider">
+                        <span>Cotizar esta categoría</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div onclick="selectCategory('Interior, Butacas y Accesorios')" class="group bg-neutral-50 hover:bg-brand-black border-2 border-neutral-200 hover:border-brand-yellow rounded-2xl p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow text-brand-black flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                            <li class="flex justify-between items-center">
+                                <span class="text-gray-300">Consultas WhatsApp</span>
+                                <span class="font-bold text-brand-yellow">Respuesta Rápida</span>
+                            </li>
+                        </ul>
+                        <div class="pt-2 border-t border-white/10 text-xs text-gray-400 flex items-center gap-2">
+                            <i class="fa-solid fa-truck-fast text-brand-yellow"></i>
+                            <span>Envíos a todo el país y retiro en local.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DIFERENCIALES: NUEVAS Y USADAS -->
+    <section id="nosotros" class="py-20 bg-brand-black text-white border-t-4 border-brand-yellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-brand-yellow font-bold uppercase tracking-widest text-sm">¿Por qué elegir Integro?</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase leading-tight">
+                        Autopartes <span class="text-brand-yellow">Nuevas y Usadas</span> con Respaldo Total
+                    </h2>
+                    <p class="text-neutral-300 text-base sm:text-lg leading-relaxed">
+                        En <strong class="text-white">Integro Desarmadero</strong> combinamos lo mejor de dos mundos: la economía y originalidad de las autopartes recuperadas de fábrica junto con la disponibilidad inmediata de repuestos nuevos.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-brand-dark border border-neutral-800 p-5 rounded-xl">
+                            <i class="fa-solid fa-certificate text-brand-yellow text-2xl mb-3"></i>
+                            <h3 class="font-display text-xl font-bold uppercase">Piezas Legales</h3>
+                            <p class="text-neutral-400 text-sm mt-1">Procedencia verificada y obleas reglamentarias según normativa vigente.</p>
+                        </div>
+                        <div class="bg-brand-dark border border-neutral-800 p-5 rounded-xl">
+                            <i class="fa-solid fa-truck-fast text-brand-yellow text-2xl mb-3"></i>
+                            <h3 class="font-display text-xl font-bold uppercase">Envíos a Todo el País</h3>
+                            <p class="text-neutral-400 text-sm mt-1">Despachamos en el día desde Sáenz Peña, Chaco hacia cualquier provincia.</p>
+                        </div>
+                        <div class="bg-brand-dark border border-neutral-800 p-5 rounded-xl">
+                            <i class="fa-solid fa-tags text-brand-yellow text-2xl mb-3"></i>
+                            <h3 class="font-display text-xl font-bold uppercase">Nuevas y Usadas</h3>
+                            <p class="text-neutral-400 text-sm mt-1">Opciones adaptadas a tu presupuesto sin resignar calidad ni seguridad.</p>
+                        </div>
+                        <div class="bg-brand-dark border border-neutral-800 p-5 rounded-xl">
+                            <i class="fa-solid fa-headset text-brand-yellow text-2xl mb-3"></i>
+                            <h3 class="font-display text-xl font-bold uppercase">Asesoramiento Real</h3>
+                            <p class="text-neutral-400 text-sm mt-1">Te enviamos fotos reales de la pieza por WhatsApp antes de concretar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Amarillo de Llamada a la Acción -->
+                <div class="bg-brand-yellow text-brand-black rounded-2xl p-8 sm:p-10 shadow-2xl">
+                    <div class="inline-block bg-brand-black text-brand-yellow font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-md mb-4">
+                        Atención Personalizada
+                    </div>
+                    <h3 class="font-display text-3xl sm:text-4xl font-bold uppercase leading-tight">
+                        ¿No encontrás el repuesto de tu auto o camioneta?
+                    </h3>
+                    <p class="font-medium text-neutral-900 mt-4 text-base sm:text-lg">
+                        Mandanos un mensaje con la foto del repuesto o los datos de tu vehículo. Nuestro equipo revisa el stock al instante.
+                    </p>
+                    <div class="mt-8 space-y-3">
+                        <a href="https://wa.me/5493644233067?text=Hola%20Integro%20Desarmadero!%20Les%20envío%20consulta%20por%20un%20repuesto." target="_blank" rel="noopener noreferrer"
+                           class="w-full bg-brand-black hover:bg-neutral-900 text-white font-display font-bold text-xl uppercase py-4 px-6 rounded-xl transition flex items-center justify-center gap-3 shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-brand-yellow text-2xl"></i>
+                            <span>Escribir al 364 - 4233067</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO Y REDES SOCIALES -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="bg-brand-black text-brand-yellow font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">Comunicate con Nosotros</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-brand-black mt-3">
+                    Contacto y Redes Oficiales
+                </h2>
+                <p class="text-neutral-600 mt-3">
+                    Seguinos en nuestras redes sociales para ver ingresos recientes de vehículos y novedades de stock.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/5493644233067" target="_blank" rel="noopener noreferrer"
+                   class="group bg-neutral-50 hover:bg-brand-yellow border-2 border-brand-black rounded-2xl p-6 text-center transition duration-300 shadow-md">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-brand-black text-brand-yellow flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-brand-black">WhatsApp / Teléfono</h3>
+                    <p class="font-bold text-lg text-neutral-900 mt-1">364 - 4233067</p>
+                    <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider underline">Iniciar Chat</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/search/top?q=INTEGROAUTOPARTES" target="_blank" rel="noopener noreferrer"
+                   class="group bg-neutral-50 hover:bg-brand-yellow border-2 border-brand-black rounded-2xl p-6 text-center transition duration-300 shadow-md">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-brand-black text-brand-yellow flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-brand-black">Facebook</h3>
+                    <p class="font-bold text-base text-neutral-900 mt-1">INTEGROAUTOPARTES</p>
+                    <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider underline">Visitar Página</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/integroautopartes/" target="_blank" rel="noopener noreferrer"
+                   class="group bg-neutral-50 hover:bg-brand-yellow border-2 border-brand-black rounded-2xl p-6 text-center transition duration-300 shadow-md">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-brand-black text-brand-yellow flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-brand-black">Instagram</h3>
+                    <p class="font-bold text-base text-neutral-900 mt-1">@INTEGROAUTOPARTES</p>
+                    <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider underline">Seguir en Instagram</span>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:integroautopartes@gmail.com"
+                   class="group bg-neutral-50 hover:bg-brand-yellow border-2 border-brand-black rounded-2xl p-6 text-center transition duration-300 shadow-md">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-brand-black text-brand-yellow flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase text-brand-black">Correo Electrónico</h3>
+                    <p class="font-bold text-xs sm:text-sm text-neutral-900 mt-1 break-all">integroautopartes@gmail.com</p>
+                    <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider underline">Enviar Email</span>
+                </a>
+            </div>
+
+            <!-- Mapa / Ubicación Local -->
+            <div class="mt-12 bg-neutral-100 border-2 border-neutral-200 rounded-2xl overflow-hidden shadow-md">
+                <div class="p-4 sm:p-6 bg-brand-black text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-map-location-dot text-brand-yellow text-2xl"></i>
+                        <div>
+                            <h3 class="font-display text-xl font-bold uppercase">Ubicación del Local</h3>
+                            <p class="text-sm text-neutral-300">Presidencia Roque Sáenz Peña, Chaco, Argentina</p>
+                        </div>
+                    </div>
+                    <a href="https://maps.google.com/?q=Presidencia+Roque+Saenz+Pena,+Chaco,+Argentina" target="_blank" rel="noopener noreferrer"
+                       class="bg-brand-yellow text-brand-black font-bold text-xs uppercase px-4 py-2.5 rounded-lg hover:bg-brand-yellowDark transition text-center">
+                        Abrir en Google Maps
+                    </a>
+                </div>
+                <div class="w-full h-64 sm:h-80 bg-neutral-200">
+                    <iframe 
+                        title="Mapa Presidencia Roque Sáenz Peña, Chaco"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-60.4850%2C-26.8150%2C-60.4100%2C-26.7650&layer=mapnik">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black text-white border-t-4 border-brand-yellow pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-neutral-800">
+                <!-- Logo en Footer -->
+                <div id="footer-logo-container" class="flex items-center">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 15C43.4315 15 30 28.4315 30 45H90C90 28.4315 76.5685 15 60 15Z" fill="#EF4444" fill-opacity="0.9"/>
+                            <circle cx="60" cy="45" r="22" fill="#0F0F0F"/>
+                            <path d="M22 58C35 46 65 42 96 52C75 50 48 53 26 64L22 58Z" fill="#FACC15"/>
+                            <path d="M18 68C42 60 72 62 94 56C78 68 48 72 22 72L18 68Z" fill="#EAB308"/>
+                            <path d="M35 76H85L90 82H30L35 76Z" fill="#FACC15"/>
+                        </svg>
+                        <div class="flex flex-col">
+                            <span class="font-display text-2xl font-bold tracking-wider text-white leading-none">INTEGRO</span>
+                            <span class="text-[11px] font-bold tracking-[0.22em] text-brand-yellow uppercase mt-0.5">DESARMADERO & AUTOPARTES</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-neutral-300">
+                    <a href="#inicio" class="hover:text-brand-yellow transition">Inicio</a>
+                    <a href="#cotizador" class="hover:text-brand-yellow transition">Cotizador</a>
+                    <a href="#categorias" class="hover:text-brand-yellow transition">Categorías</a>
+                    <a href="#nosotros" class="hover:text-brand-yellow transition">Nuevas y Usadas</a>
+                    <a href="#contacto" class="hover:text-brand-yellow transition">Contacto</a>
+                </div>
+
+                <button onclick="openLogoModal()" class="text-xs text-neutral-400 hover:text-brand-yellow underline cursor-pointer">
+                    Cambiar / Configurar Logo PNG
+                </button>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
+                <p>© 2026 Integro Desarmadero (Integro Autopartes). Todos los derechos reservados.</p>
+                <p>Presidencia Roque Sáenz Peña, Chaco • Tel: 364 - 4233067</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/5493644233067?text=Hola%20Integro%20Desarmadero,%20quisiera%20consultar%20por%20un%20repuesto." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-green-500 hover:bg-green-600 text-white font-extrabold px-5 py-3.5 rounded-full shadow-2xl transition transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">WhatsApp</span>
+    </a>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast-notification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-brand-black text-brand-yellow border border-brand-yellow px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Acción completada</span>
+    </div>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD Y CONFIGURACIÓN DEL LOGO -->
+    <script>
+        /* =========================================================================
+           CONFIGURACIÓN DEL LOGO PNG DE INTEGRO DESARMADERO
+           Pegá dentro de las comillas el enlace directo (.png) de tu logo.
+           Ejemplo: const LOGO_PNG_URL = "https://tusitio.com/logo-integro.png";
+           Si se deja vacío (""), se mostrará automáticamente el logo SVG del cartel.
+           ========================================================================= */
+        const LOGO_PNG_URL = "";
+
+        const WHATSAPP_NUMBER = '5493644233067';
+
+        // SVG Vectorial inspirado exactamente en el cartel de Integro Auto Partes
+        function getDefaultLogoSVG(size = 'normal') {
+            const heightClass = size === 'large' ? 'h-32 sm:h-36' : 'h-12 sm:h-14';
+            return `
+                <div class="flex items-center gap-3 select-none">
+                    <svg class="${heightClass} w-auto" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Integro Auto Partes Logo">
+                        <!-- Engranaje superior estilo cartel -->
+                        <path d="M115 62 C115 38, 136 20, 162 20 C188 20, 209 38, 209 62" stroke="#D9DF26" stroke-width="10" stroke-dasharray="12 7" stroke-linecap="round"/>
+                        <path d="M126 62 C126 44, 142 30, 162 30 C182 30, 198 44, 198 62" stroke="#DC2626" stroke-width="8" stroke-linecap="round"/>
+                        <!-- Silueta aerodinámica de auto -->
+                        <path d="M95 76 C125 56, 175 54, 222 74 C190 72, 145 73, 95 76 Z" fill="#FACC15"/>
+                        <path d="M105 86 C140 78, 185 78, 215 84 C182 92, 138 94, 105 86 Z" fill="#DC2626"/>
+                        <!-- Cintillo AUTO / PARTES -->
+                        <rect x="24" y="68" width="64" height="22" rx="4" fill="#171717" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="56" y="83" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">AUTO</text>
+                        <rect x="232" y="68" width="68" height="22" rx="4" fill="#171717" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <text x="266" y="83" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">PARTES</text>
+                        <!-- Texto Principal INTEGRO -->
+                        <text x="160" y="124" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="38" font-weight="700" text-anchor="middle" letter-spacing="3">INTEGRO</text>
+                        <circle cx="248" cy="108" r="7" fill="#22C55E"/>
+                    </svg>
+                </div>
+            `;
+        }
+
+        // Renderiza el logo en Header, Hero y Footer
+        function renderLogos(customUrl) {
+            const headerContainer = document.getElementById('header-logo-container');
+            const heroContainer = document.getElementById('hero-logo-container');
+            const footerContainer = document.getElementById('footer-logo-container');
+
+            if (customUrl && customUrl.trim() !== '') {
+                const safeUrl = customUrl.trim();
+                
+                headerContainer.innerHTML = `
+                    <img src="${safeUrl}" alt="Integro Desarmadero" class="h-12 sm:h-14 w-auto max-w-[200px] object-contain" onerror="handleLogoLoadError('normal', this)">
+                `;
+                heroContainer.innerHTML = `
+                    <img src="${safeUrl}" alt="Integro Desarmadero" class="max-h-36 sm:max-h-40 w-auto max-w-full object-contain" onerror="handleLogoLoadError('large', this)">
+                `;
+                footerContainer.innerHTML = `
+                    <img src="${safeUrl}" alt="Integro Desarmadero" class="h-14 w-auto max-w-[220px] object-contain" onerror="handleLogoLoadError('normal', this)">
+                `;
+            } else {
+                headerContainer.innerHTML = getDefaultLogoSVG('normal');
+                heroContainer.innerHTML = getDefaultLogoSVG('large');
+                footerContainer.innerHTML = getDefaultLogoSVG('normal');
+            }
+        }
+
+        // Respaldo automático al SVG si la URL PNG falla al cargar
+        function handleLogoLoadError(size, imgElement) {
+            if (imgElement && imgElement.parentElement) {
+                imgElement.parentElement.innerHTML = getDefaultLogoSVG(size);
+            }
+        }
+
+        // Toast helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Buscador / Cotizador de Repuestos
+        let lastGeneratedMessage = '';
+
+        document.getElementById('quote-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const brand = document.getElementById('car-brand').value;
+            const model = document.getElementById('car-model').value.trim();
+            const year = document.getElementById('car-year').value.trim();
+            const condition = document.getElementById('part-condition').value;
+            const part = document.getElementById('part-description').value.trim();
+
+            lastGeneratedMessage = `Hola Integro Desarmadero! Quisiera cotizar el siguiente repuesto:\n• Vehículo: ${brand} ${model} (${year})\n• Repuesto: ${part}\n• Condición: ${condition}`;
+
+            const encodedMsg = encodeURIComponent(lastGeneratedMessage);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+            // Mostrar cuadro resumen y abrir WhatsApp
+            document.getElementById('quote-preview-text').textContent = lastGeneratedMessage.replace(/\n/g, ' | ');
+            document.getElementById('quote-wa-direct').href = waUrl;
+            document.getElementById('quote-preview-box').classList.remove('hidden');
+
+            window.open(waUrl, '_blank', 'noopener');
+        });
+
+        // Copiar consulta al portapapeles
+        function copyQuoteText() {
+            if (!lastGeneratedMessage) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = lastGeneratedMessage;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Consulta copiada al portapapeles');
+        }
+
+        // Seleccionar categoría y llevar al buscador pre-rellenado
+        function selectCategoryAndQuote(categoryName) {
+            const partInput = document.getElementById('part-description');
+            partInput.value = `Repuesto de ${categoryName}: `;
+            document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('car-brand').focus();
+            }, 500);
+        }
+
+        // Menú Móvil Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderLogos(LOGO_PNG_URL);
+        });
+    </script>
+</body>
+</html>
